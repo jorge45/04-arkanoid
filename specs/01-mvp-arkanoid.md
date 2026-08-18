@@ -1,6 +1,6 @@
 # SPEC 01 — MVP jugable de Arkanoid
 
-> **Status:** Draft
+> **Status:** aprobado
 > **Depends on:** —
 > **Date:** 2026-08-18
 > **Objective:** Construir un Arkanoid jugable de punta a punta (paleta, pelota, ladrillos, vidas, puntaje y persistencia de high score) usando solo HTML, CSS y JavaScript sin dependencias.
