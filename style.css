@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff;
+}
+
+#game {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  background: #1a1a2e;
+  overflow: hidden;
+  border: 2px solid #444;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.paddle {
+  position: absolute;
+  width: 100px;
+  height: 15px;
+  background: #00d4ff;
+  border-radius: 4px;
+  bottom: 20px;
+  left: 0;
+  transform: translateX(0);
+}
+
+.ball {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  transform: translate(0, 0);
+}
+
+.brick {
+  position: absolute;
+  width: 88px;
+  height: 24px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.brick[data-max-hits="1"] {
+  background: #4caf50;
+}
+
+.brick[data-max-hits="2"] {
+  background: #ffb300;
+}
+
+.brick[data-max-hits="3"] {
+  background: #e53935;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.75);
+  text-align: center;
+  z-index: 10;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #111;
+  background: #00d4ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.screen button:hover {
+  background: #33dfff;
+}

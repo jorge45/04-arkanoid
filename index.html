@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkanoid</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game">
+    <div id="hud">
+      <span id="hud-lives">Vidas: 3</span>
+      <span id="hud-score">Puntaje: 0</span>
+    </div>
+
+    <div id="start-screen" class="screen">
+      <h1>Arkanoid</h1>
+      <p id="start-highscore">High score: 0</p>
+      <button id="btn-play">Jugar</button>
+    </div>
+
+    <div id="gameover-screen" class="screen hidden">
+      <h1>Game Over</h1>
+      <p id="gameover-score">Puntaje: 0</p>
+      <p id="gameover-highscore">High score: 0</p>
+      <button id="btn-restart-gameover">Volver a Start</button>
+    </div>
+
+    <div id="victory-screen" class="screen hidden">
+      <h1>¡Victoria!</h1>
+      <p id="victory-score">Puntaje: 0</p>
+      <p id="victory-highscore">High score: 0</p>
+      <button id="btn-restart-victory">Volver a Start</button>
+    </div>
+
+    <div id="pause-screen" class="screen hidden">
+      <h1>Pausa</h1>
+      <p>Pulsa Escape o P para continuar</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
