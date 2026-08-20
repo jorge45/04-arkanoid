@@ -29,6 +29,10 @@ const GRID_TOP = 48;
 
 const POINTS_BY_MAX_HITS = { 1: 10, 2: 20, 3: 30 };
 
+const BRICK_DESTROY_ANIM_MS = 200;
+const BRICK_HIT_FLASH_MS = 100;
+const SCREEN_SHAKE_MS = 200;
+
 const BASE_BALL_SPEED = 4;
 const SPEED_INCREASE_INTERVAL_MS = 10000;
 const SPEED_INCREASE_RATE = 0.05;
@@ -87,6 +91,8 @@ function generateBricks() {
         hits: maxHits,
         maxHits,
         alive: true,
+        destroying: false,
+        el: null,
       });
     }
   }
@@ -108,6 +114,7 @@ function renderBricks() {
     const y = GRID_TOP + brick.row * (BRICK_HEIGHT + BRICK_GAP);
     el.style.transform = `translate(${x}px, ${y}px)`;
 
+    brick.el = el;
     gameEl.appendChild(el);
   });
 }
@@ -295,6 +302,12 @@ function loseLife() {
   resetBall();
 }
 
+function triggerScreenShake() {
+  gameEl.classList.remove("game--shake");
+  void gameEl.offsetWidth; // forzar reflow para reiniciar la animación
+  gameEl.classList.add("game--shake");
+}
+
 function getBrickRect(brick) {
   return {
     x: GRID_PADDING + brick.col * (BRICK_WIDTH + BRICK_GAP),
@@ -339,14 +352,25 @@ function handleBrickCollisions() {
     }
 
     brick.hits -= 1;
-    if (brick.hits <= 0) {
-      brick.alive = false;
-      state.score += POINTS_BY_MAX_HITS[brick.maxHits];
-      renderBricks();
+    if (brick.hits > 0) {
+      brick.el.classList.add("brick--hit-flash");
+      setTimeout(() => {
+        brick.el.classList.remove("brick--hit-flash");
+      }, BRICK_HIT_FLASH_MS);
+    } else {
+      brick.destroying = true;
+      brick.el.classList.add("brick--destroying");
+      triggerScreenShake();
+      setTimeout(() => {
+        brick.alive = false;
+        brick.el.remove();
+        state.score += POINTS_BY_MAX_HITS[brick.maxHits];
+        renderHud();
 
-      if (state.bricks.every((b) => !b.alive)) {
-        showVictory();
-      }
+        if (state.bricks.every((b) => !b.alive)) {
+          showVictory();
+        }
+      }, BRICK_DESTROY_ANIM_MS);
     }
 
     break; // una sola colisión por frame es suficiente para este MVP

@@ -23,6 +23,31 @@ body {
   border: 2px solid #444;
 }
 
+@keyframes game-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4px, 2px);
+  }
+  40% {
+    transform: translate(4px, -2px);
+  }
+  60% {
+    transform: translate(-3px, -3px);
+  }
+  80% {
+    transform: translate(3px, 2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.game--shake {
+  animation: game-shake 200ms ease-in-out;
+}
+
 #hud {
   position: absolute;
   top: 0;
@@ -79,6 +104,34 @@ body {
 
 .brick[data-max-hits="3"] {
   background: #e53935;
+}
+
+@keyframes brick-destroy {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.brick--destroying {
+  animation: brick-destroy 200ms ease-out forwards;
+}
+
+@keyframes brick-hit-flash {
+  from {
+    background-color: #fff;
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.brick--hit-flash {
+  animation: brick-hit-flash 100ms ease-out;
 }
 
 .screen {
