@@ -40,6 +40,17 @@ const MAX_SPEED_MULTIPLIER = 2;
 
 const HIGH_SCORE_KEY = "arkanoid:highscore:v1";
 
+const SFX_VOLUME = 0.5;
+const ballBounceSound = new Audio("sounds/ball-bounce.mp3");
+const breakSound = new Audio("sounds/break-sound.mp3");
+ballBounceSound.volume = SFX_VOLUME;
+breakSound.volume = SFX_VOLUME;
+
+function playSound(audio) {
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
+}
+
 function maxHitsForRow(row) {
   if (row <= 1) return 3;
   if (row <= 3) return 2;
@@ -242,6 +253,8 @@ function handlePaddleCollision() {
   ball.vy = -ball.speed * Math.cos(angle);
   ball.y = top - BALL_SIZE;
 
+  playSound(ballBounceSound);
+
   return true;
 }
 
@@ -366,6 +379,7 @@ function handleBrickCollisions() {
         brick.el.remove();
         state.score += POINTS_BY_MAX_HITS[brick.maxHits];
         renderHud();
+        playSound(breakSound);
 
         if (state.bricks.every((b) => !b.alive)) {
           showVictory();
@@ -387,14 +401,17 @@ function updateBall() {
   if (ball.x <= 0) {
     ball.x = 0;
     ball.vx = -ball.vx;
+    playSound(ballBounceSound);
   } else if (ball.x >= maxX) {
     ball.x = maxX;
     ball.vx = -ball.vx;
+    playSound(ballBounceSound);
   }
 
   if (ball.y <= 0) {
     ball.y = 0;
     ball.vy = -ball.vy;
+    playSound(ballBounceSound);
   }
 
   handlePaddleCollision();
